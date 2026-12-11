@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Manager</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <strong>Stock Manager</strong>
+                <small>Gestão de estoque</small>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav>
+            <button class="nav-item active" data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="produtos">
+                Produtos
+            </button>
+
+            <button class="nav-item" data-page="entradas">
+                Entradas
+            </button>
+
+            <button class="nav-item" data-page="saidas">
+                Saídas
+            </button>
+
+            <button class="nav-item" data-page="relatorios">
+                Relatórios
+            </button>
+
+            <button class="nav-item" data-page="configuracoes">
+                Configurações
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            Stock Manager v1.0
+            <small>Projeto de portfólio</small>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Sistema de gestão de estoque</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">P</div>
+                <div>
+                    <strong>Pedro</strong>
+                    <small>Administrador (demo)</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page">
+
+            <div class="welcome">
+                <h2>Bem-vindo, Pedro!</h2>
+                <p>Acompanhe e gerencie seu estoque.</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card blue">
+                    <span>Total de produtos</span>
+                    <strong id="total-produtos">0</strong>
+                    <small>Produtos cadastrados</small>
+                </div>
+
+                <div class="card green">
+                    <span>Itens em estoque</span>
+                    <strong id="total-itens">0</strong>
+                    <small>Unidades disponíveis</small>
+                </div>
+
+                <div class="card red">
+                    <span>Estoque baixo</span>
+                    <strong id="estoque-baixo">0</strong>
+                    <small>Precisam de atenção</small>
+                </div>
+
+                <div class="card purple">
+                    <span>Valor do estoque</span>
+                    <strong id="valor-estoque">R$ 0,00</strong>
+                    <small>Valor total dos produtos</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Visão geral do estoque</h2>
+
+                    <button class="btn primary" data-go="produtos">
+                        Ver produtos
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Preço unitário</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="dashboard-lista"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h2>Últimas movimentações</h2>
+
+                <div id="ultimas-movimentacoes"
+                    class="movimentacoes"></div>
+            </div>
+
+        </section>
+
+        <!-- PRODUTOS -->
+
+        <section id="produtos" class="page" hidden>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Produtos cadastrados</h2>
+
+                    <button id="novo-produto" class="btn success">
+                        + Novo produto
+                    </button>
+                </div>
+
+                <input id="pesquisa"
+                    class="search"
+                    placeholder="Pesquisar nome ou categoria...">
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Preço unitário</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-produtos"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ENTRADAS -->
+
+        <section id="entradas" class="page" hidden>
+
+            <div class="panel form-panel">
+
+                <h2>Registrar entrada</h2>
+
+                <p>Adicione mercadorias ao estoque.</p>
+
+                <form id="form-entrada">
+
+                    <label for="produto-entrada">Produto</label>
+
+                    <select id="produto-entrada" required></select>
+
+                    <label for="qtd-entrada">Quantidade</label>
+
+                    <input id="qtd-entrada"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required>
+
+                    <label for="motivo-entrada">Observação</label>
+
+                    <input id="motivo-entrada"
+                        placeholder="Ex: Compra de fornecedor">
+
+                    <button class="btn success" type="submit">
+                        Confirmar entrada
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- SAÍDAS -->
+
+        <section id="saidas" class="page" hidden>
+
+            <div class="panel form-panel">
+
+                <h2>Registrar saída</h2>
+
+                <p>Retire mercadorias do estoque.</p>
+
+                <form id="form-saida">
+
+                    <label for="produto-saida">Produto</label>
+
+                    <select id="produto-saida" required></select>
+
+                    <label for="qtd-saida">Quantidade</label>
+
+                    <input id="qtd-saida"
+                        type="number"
+                        min="1"
+                        step="1"
+                        required>
+
+                    <label for="motivo-saida">Observação</label>
+
+                    <input id="motivo-saida"
+                        placeholder="Ex: Venda de mercadoria">
+
+                    <button class="btn danger" type="submit">
+                        Confirmar saída
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- RELATÓRIOS -->
+
+        <section id="relatorios" class="page" hidden>
+
+            <div class="cards report-cards">
+
+                <div class="card green">
+                    <span>Total de entradas</span>
+                    <strong id="relatorio-entradas">0</strong>
+                    <small>Unidades registradas</small>
+                </div>
+
+                <div class="card red">
+                    <span>Total de saídas</span>
+                    <strong id="relatorio-saidas">0</strong>
+                    <small>Unidades registradas</small>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>Histórico de movimentações</h2>
+
+                    <div class="actions">
+
+                        <button id="exportar-estoque" class="btn primary">
+                            Exportar estoque
+                        </button>
+
+                        <button id="exportar-historico" class="btn success">
+                            Exportar histórico
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Observação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historico"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONFIGURAÇÕES -->
+
+        <section id="configuracoes" class="page" hidden>
+
+            <div class="panel form-panel">
+
+                <h2>Configurações gerais</h2>
+
+                <form id="form-configuracoes">
+
+                    <label for="estoque-minimo">
+                        Limite de estoque baixo
+                    </label>
+
+                    <input id="estoque-minimo"
+                        type="number"
+                        min="0"
+                        step="1"
+                        required>
+
+                    <p class="muted">
+                        Produtos com quantidade igual ou inferior
+                        ao limite receberão um alerta.
+                    </p>
+
+                    <button class="btn primary" type="submit">
+                        Salvar configurações
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel form-panel">
+
+                <h2>Gerenciamento de dados</h2>
+
+                <p>Os dados ficam armazenados neste navegador.</p>
+
+                <button id="restaurar" class="btn danger">
+                    Restaurar dados de demonstração
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Stock Manager © 2026 — Projeto de portfólio
+        </footer>
+
+    </main>
+
+    <!-- CADASTRO DE PRODUTOS -->
+
+    <dialog id="modal-produto">
+
+        <div class="modal-header">
+
+            <h2 id="modal-titulo">Cadastrar produto</h2>
+
+            <button id="fechar-modal"
+                class="close"
+                type="button"
+                aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="form-produto">
+
+            <input type="hidden" id="produto-id">
+
+            <label for="nome">Nome do produto</label>
+
+            <input id="nome"
+                maxlength="100"
+                required>
+
+            <label for="categoria">Categoria</label>
+
+            <input id="categoria"
+                maxlength="60"
+                list="categorias"
+                required>
+
+            <datalist id="categorias">
+                <option value="Refrigerantes">
+                <option value="Águas">
+                <option value="Energéticos">
+                <option value="Alimentos">
+                <option value="Outros">
+            </datalist>
+
+            <label for="quantidade">Quantidade inicial</label>
+
+            <input id="quantidade"
+                type="number"
+                min="0"
+                step="1"
+                required>
+
+            <label for="preco">Preço unitário (R$)</label>
+
+            <input id="preco"
+                type="number"
+                min="0"
+                step="0.01"
+                required>
+
+            <div class="actions">
+
+                <button type="button"
+                    id="cancelar-modal"
+                    class="btn secondary">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn success">
+                    Salvar produto
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="notificacao" role="status"></div>
+
+</body>
+</html>
